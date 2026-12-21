@@ -1,0 +1,29 @@
+name: Check alternate rehearsal Mac
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [macos-latest, xcode-27]
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: Verify the compiler and release tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          uname -m
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          brew install xcodegen swiftlint periphery python@3.15
+          xcodegen --version
+          swiftlint version
+          periphery version
+          /opt/homebrew/opt/python@3.15/bin/python3.15 --version
