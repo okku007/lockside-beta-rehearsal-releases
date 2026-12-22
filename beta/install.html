@@ -13,19 +13,25 @@
 <a class="btn skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <span class="brand"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Lockside Beta</span>
-    <a class="btn" href="https://github.com/okku007/lockside-beta-rehearsal-releases/releases">Practice releases</a>
+    <a class="brand" href="https://lockside.moksh.dev/index.html"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Lockside Beta</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="https://lockside.moksh.dev/widgets.html">Widgets</a>
+      <a class="nav-link" href="https://lockside.moksh.dev/layout-studio.html">Layout Studio</a>
+      <a class="nav-link" href="https://lockside.moksh.dev/pricing.html">Pricing</a>
+      <a class="nav-link" href="https://lockside.moksh.dev/faq.html">FAQ</a>
+      <a class="btn" href="https://lockside.moksh.dev/index.html#waitlist">Join the waitlist</a>
+    </nav>
   </div>
 </header>
 <main id="main">
   <section class="wrap section-tight">
     <h1 class="display open-title">Opening Lockside Beta the first time takes <span class="mark">one extra step</span></h1>
     <p class="lead">Apple hasn’t notarized this practice build. macOS may ask you to confirm before it opens.</p>
-    <p class="lead open-safe">Only continue if you downloaded the disk image from a <a href="https://github.com/okku007/lockside-beta-rehearsal-releases/releases">numbered Lockside Beta practice release</a> and verified it using that release’s <code>SHA256SUMS</code> file.</p>
+    <p class="lead open-safe">Only continue if you downloaded the disk image from a numbered Lockside Beta practice release and verified it using that release’s <code>SHA256SUMS</code> file.</p>
     <details class="verify">
       <summary>How to verify the download</summary>
       <ol>
-        <li>In the same release’s Assets list, download the numbered <code>Lockside-Beta-*.dmg</code> file and <code>SHA256SUMS</code>. Keep both files in Downloads.</li>
+        <li>Open the <a href="https://github.com/okku007/lockside-beta-rehearsal-releases/releases">numbered Lockside Beta practice release</a>. From its Assets list, download the numbered <code>Lockside-Beta-*.dmg</code> file and <code>SHA256SUMS</code>. Keep both files in Downloads.</li>
         <li>Open Terminal. Type <code>shasum -a 256</code> followed by a space, drag the downloaded <code>.dmg</code> into Terminal, and press Return.</li>
         <li>Open <code>SHA256SUMS</code> in TextEdit and find the line for your exact <code>.dmg</code> filename. Continue only if the full checksum matches the one Terminal prints. If it differs, download both files again from the same release.</li>
       </ol>
