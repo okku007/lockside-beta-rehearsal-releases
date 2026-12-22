@@ -1,10 +1,115 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Install the Lockside Beta rehearsal build</title>
-<h1>Install the Lockside Beta rehearsal build</h1>
-<p>Use a separate macOS test account. Download the DMG and SHA256SUMS from the same numbered <a href="https://github.com/okku007/lockside-beta-rehearsal-releases/releases">practice release</a>.</p>
-<p>Run <code>shasum -a 256</code> with the DMG path and compare the output with its entry in SHA256SUMS. If you received a forwarded DMG, get the checksum from the release page or download a fresh copy there.</p>
-<p>Quit Lockside Beta before replacing it in the same Applications folder. Reopen the app and confirm the build in About.</p>
-<p>If macOS blocks the first open, verify the checksum before following <a href="https://support.apple.com/en-us/102445">Apple’s instructions for opening an app that hasn’t been notarized</a>.</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Lockside Beta for the first time</title>
+<meta name="description" content="Install a Lockside Beta practice build and open it for the first time on your Mac.">
+<link rel="preload" href="install-assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="install-assets/favicon.png">
+<link rel="stylesheet" href="install-assets/guide.css">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <span class="brand"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Lockside Beta</span>
+    <a class="btn" href="https://github.com/okku007/lockside-beta-rehearsal-releases/releases">Practice releases</a>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap section-tight">
+    <h1 class="display open-title">Opening Lockside Beta the first time takes <span class="mark">one extra step</span></h1>
+    <p class="lead">Apple hasn’t notarized this practice build. macOS may ask you to confirm before it opens.</p>
+    <p class="lead open-safe">Only continue if you downloaded the disk image from a <a href="https://github.com/okku007/lockside-beta-rehearsal-releases/releases">numbered Lockside Beta practice release</a> and verified it using that release’s <code>SHA256SUMS</code> file.</p>
+    <details class="verify">
+      <summary>How to verify the download</summary>
+      <ol>
+        <li>In the same release’s Assets list, download the numbered <code>Lockside-Beta-*.dmg</code> file and <code>SHA256SUMS</code>. Keep both files in Downloads.</li>
+        <li>Open Terminal. Type <code>shasum -a 256</code> followed by a space, drag the downloaded <code>.dmg</code> into Terminal, and press Return.</li>
+        <li>Open <code>SHA256SUMS</code> in TextEdit and find the line for your exact <code>.dmg</code> filename. Continue only if the full checksum matches the one Terminal prints. If it differs, download both files again from the same release.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="wrap section" id="steps">
+    <h2 class="title-sm">Step by step</h2>
+    <p class="muted steps-note">The first screenshot shows the Beta disk image. The alerts below show Lockside on macOS 27. Your Mac will show <strong>Lockside Beta</strong> for this build. On macOS 26, look for the button names in bold.</p>
+    <ol class="steps" role="list">
+      <li class="card step">
+        <div class="step-text">
+          <span class="step-num" aria-hidden="true">1</span>
+          <p>If you already have Lockside Beta running, click its menu bar icon and choose <strong>Quit Lockside Beta</strong>. Open the downloaded disk image and drag <strong>Lockside Beta</strong> into <strong>Applications</strong>. If Finder asks, click <strong>Replace</strong>.</p>
+        </div>
+        <div class="step-media">
+          <picture class="capture capture-flat">
+            <img src="install-assets/drag-to-applications@2x.webp" alt="The Lockside Beta disk image shows the app on the left, an arrow pointing to Applications, and a How to open shortcut below." width="660" height="540" loading="lazy">
+          </picture>
+        </div>
+      </li>
+      <li class="card step">
+        <div class="step-text">
+          <span class="step-num" aria-hidden="true">2</span>
+          <p>Double-click <strong>Lockside Beta</strong> in Applications. If macOS says “Lockside Beta” Not Opened, click <strong>Done</strong> at the bottom. Return may select <strong>Move to Trash</strong>, so click the button directly. If the app opens, you can skip to step 5.</p>
+        </div>
+        <div class="step-media">
+          <picture class="capture">
+            <img src="install-assets/not-opened@2x.webp" alt="macOS alert: “Lockside” Not Opened. Apple could not verify “Lockside” is free of malware that may harm your Mac or compromise your privacy. Two buttons: Move to Trash in blue, and Done in grey below it." width="340" height="348" loading="lazy">
+          </picture>
+        </div>
+      </li>
+      <li class="card step">
+        <div class="step-text">
+          <span class="step-num" aria-hidden="true">3</span>
+          <p>Open <strong>System Settings</strong> from the Apple menu. Go to <strong>Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to the message about Lockside Beta.</p>
+        </div>
+        <div class="step-media">
+          <picture class="capture capture-flat capture-panel">
+            <img src="install-assets/privacy-security@2x.webp" alt="The Security section of Privacy &amp; Security in System Settings. Allow applications from: App Store &amp; Known Developers. Below it: “Lockside” was blocked to protect your Mac, with an Open Anyway button, and the note: Apple could not verify “Lockside” is free of malware that may harm your Mac or compromise your privacy." width="495" height="175" loading="lazy">
+          </picture>
+        </div>
+      </li>
+      <li class="card step">
+        <div class="step-text">
+          <span class="step-num" aria-hidden="true">4</span>
+          <p>In the confirmation, click <strong>Open Anyway</strong>. If macOS asks, use Touch ID or click <strong>Use Password…</strong> and enter your Mac password.</p>
+        </div>
+        <div class="step-media step-media-pair">
+          <picture class="capture">
+            <img src="install-assets/open-anyway@2x.webp" alt="macOS alert: Open “Lockside”? Apple is not able to verify that it is free from malware that could harm your Mac or compromise your privacy. Don't open this unless you are certain it is from a trustworthy source. Three buttons, top to bottom: Move to Trash in blue, Open Anyway, and Done." width="340" height="430" loading="lazy">
+          </picture>
+          <picture class="capture capture-flat">
+            <img src="install-assets/touch-id@2x.webp" alt="macOS Touch ID box: You are attempting to open an app that may cause harm to your Mac or compromise your privacy. Touch ID or enter an administrator's name and password to continue with Privacy &amp; Security. Buttons: Use Password… and Cancel." width="260" height="321" loading="lazy">
+          </picture>
+        </div>
+      </li>
+      <li class="card step step-last">
+        <div class="step-text">
+          <span class="step-num" aria-hidden="true">5</span>
+          <p>When Lockside Beta opens, look for its icon in the menu bar. macOS remembers your choice for this copy of the app.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="help">
+    <h2 class="title-sm">If something’s different</h2>
+    <div class="cols help-cols">
+      <div class="card"><h3 class="h3-sm">No Open Anyway button?</h3><p class="muted">The button is available for about an hour after you try to open the app. Open Lockside Beta from Applications again, then return to Privacy &amp; Security.</p></div>
+      <div class="card"><h3 class="h3-sm">Pressed Done or Cancel in step 4?</h3><p class="muted">Go back to Privacy &amp; Security and click Open Anyway again.</p></div>
+      <div class="card"><h3 class="h3-sm">Clicked Move to Trash by mistake?</h3><p class="muted">Open the verified disk image again and repeat the steps.</p></div>
+      <div class="card"><h3 class="h3-sm">Does macOS say the app is damaged?</h3><p class="muted">Download the disk image again and check its checksum before installing. If the alert returns, <a href="mailto:lockside@moksh.dev">write to me</a>.</p></div>
+      <div class="card"><h3 class="h3-sm">Need an administrator?</h3><p class="muted">Ask the person who manages your Mac to approve the app if macOS requests an administrator’s password.</p></div>
+      <div class="card"><h3 class="h3-sm">Using a work Mac?</h3><p class="muted">Your organization may restrict which apps you can open. Ask your IT team.</p></div>
+    </div>
+    <p class="small muted section-more">Still stuck? Write to me at <a href="mailto:lockside@moksh.dev">lockside@moksh.dev</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Lockside by Moksh Desai</span>
+    <a href="https://support.apple.com/en-us/102445">Apple’s guide to opening apps safely</a>
+  </div>
+</footer>
+</body>
 </html>
